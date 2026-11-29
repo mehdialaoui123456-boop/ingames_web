@@ -2,13 +2,40 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>InGames — منصة الألعاب العربية</title>
+<meta name="description" content="InGames منصة ألعاب عربية مجانية على أندرويد: العب بمفردك أو تحدَّ أصدقاءك مباشرةً في الشطرنج وإكس أو والبلياردو وغيرها، مع دردشة وتحديات يومية ولوحة صدارة.">
+<meta name="theme-color" content="#070b14">
+
+<!-- Open Graph / Twitter -->
+<!-- TODO: og:url — add <meta property="og:url" content="https://YOUR-DOMAIN/"> once the live URL is final -->
+<!-- TODO: og-image — create assets/og-image.jpg (1200×630) and make both image URLs below absolute (https://YOUR-DOMAIN/assets/og-image.jpg) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="InGames">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="InGames — العب فورًا. تحدَّ أصدقاءك.">
+<meta property="og:description" content="منصة ألعاب عربية مجانية على أندرويد: ألعاب فردية وجماعية مباشرة، دردشة مع الأصدقاء، وتحديات يومية.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="تطبيق InGames — منصة الألعاب العربية">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="InGames — العب فورًا. تحدَّ أصدقاءك.">
+<meta name="twitter:description" content="منصة ألعاب عربية مجانية على أندرويد: ألعاب فردية وجماعية مباشرة، دردشة مع الأصدقاء، وتحديات يومية.">
+<meta name="twitter:image" content="assets/og-image.jpg">
+
 <link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
 <link rel="apple-touch-icon" href="assets/favicon.jpg">
+
+<!-- hero screenshot = LCP image on most phones -->
+<link rel="preload" as="image" type="image/webp" fetchpriority="high"
+      href="assets/screen-main-720.webp"
+      imagesrcset="assets/screen-main-480.webp 480w, assets/screen-main-720.webp 720w"
+      imagesizes="(max-width:390px) 158px, (max-width:480px) 178px, (max-width:620px) 214px, 256px">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -18,7 +45,7 @@
 <div class="grain"></div>
 
 <!-- ===== NAV ===== -->
-<nav class="nav">
+<nav class="nav" aria-label="القائمة الرئيسية">
   <div class="nav-inner">
     <a class="brand" href="#" aria-label="InGames">
       <span class="wordmark">In<span class="en">Games</span></span>
@@ -27,9 +54,14 @@
       <a href="#features">المميزات</a>
       <a href="#games">الألعاب</a>
       <a href="#modes">أنماط اللعب</a>
-      <a href="#download">حمّل التطبيق</a>
     </div>
-    <button class="nav-burger" id="navBurger" aria-label="القائمة" aria-expanded="false">
+    <div class="nav-cta">
+      <a href="https://play.google.com/store/apps/details?id=com.ingames.app" target="_blank" rel="noopener" class="btn btn-accent btn-sm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M4 21h16"/></svg>
+        حمّل التطبيق
+      </a>
+    </div>
+    <button class="nav-burger" id="navBurger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mMenu">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -37,41 +69,45 @@
 
 <!-- ===== MOBILE MENU ===== -->
 <div class="m-overlay" id="mOverlay"></div>
-<aside class="m-menu" id="mMenu" aria-hidden="true">
+<aside class="m-menu" id="mMenu" aria-hidden="true" aria-label="القائمة" inert>
   <div class="m-menu-head">
     <span class="wordmark">In<span class="en">Games</span></span>
-    <button class="m-close" id="mClose" aria-label="إغلاق">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <button class="m-close" id="mClose" type="button" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
-  <nav class="m-links">
+  <nav class="m-links" aria-label="أقسام الصفحة">
     <a href="#features"><span>المميزات</span><i></i></a>
     <a href="#games"><span>الألعاب</span><i></i></a>
     <a href="#modes"><span>أنماط اللعب</span><i></i></a>
     <a href="#download"><span>حمّل التطبيق</span><i></i></a>
   </nav>
-  <a href="#download" class="btn btn-primary m-dl">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M4 21h16"/></svg>
+  <a href="https://play.google.com/store/apps/details?id=com.ingames.app" target="_blank" rel="noopener" class="btn btn-accent m-dl">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M4 21h16"/></svg>
     حمّل التطبيق
   </a>
 </aside>
 
+<main>
 <!-- ===== HERO ===== -->
-<section class="hero">
+<section class="hero" id="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow reveal"><span class="dot"></span>منصة ألعاب عربية </span>
-      <h1 class="reveal d1">العب فورًا.<br><span class="hl">تحدَّ أصدقاءك.</span></h1>
-      <p class="reveal d2">العب، تعلّم، استمتع! عشرات الألعاب المسلية في تطبيق واحد — العب بمفردك أو تحدَّ أصدقاءك مباشرةً، تابع لاعبين آخرين، واصعد لوحة الصدارة. كل شيء بواجهة عربية بالكامل.</p>
-      <div class="hero-actions reveal d3">
+      <span class="eyebrow"><span class="dot"></span>منصة ألعاب عربية </span>
+      <h1>العب فورًا.<br><span class="hl">تحدَّ أصدقاءك.</span></h1>
+      <p>العب، تعلّم، استمتع! عشرات الألعاب المسلية في تطبيق واحد — العب بمفردك أو تحدَّ أصدقاءك مباشرةً، تابع لاعبين آخرين، واصعد لوحة الصدارة. كل شيء بواجهة عربية بالكامل.</p>
+      <div class="hero-actions">
         <a href="https://play.google.com/store/apps/details?id=com.ingames.app" target="_blank" rel="noopener" class="store-badge" aria-label="حمّله من Google Play">
-          <img src="assets/playstore.png" alt="احصل عليه من Google Play">
+          <picture>
+            <source type="image/webp" srcset="assets/playstore-600.webp">
+            <img src="assets/playstore.png" width="2234" height="685" alt="احصل عليه من Google Play">
+          </picture>
         </a>
       </div>
-      <div class="stats reveal d4">
-        <div class="stat"><div class="num" data-count="50" data-pre="+">+50</div><div class="lbl">لعبة متنوعة</div></div>
-        <div class="stat"><div class="num">2 أنماط</div><div class="lbl">فردي ومع الأصدقاء</div></div>
-        <div class="stat"><div class="num" data-count="100" data-suf="٪">٪100</div><div class="lbl">واجهة عربية</div></div>
+      <div class="stats">
+        <div class="stat"><div class="num"><bdi><span class="star" aria-hidden="true">★</span> 5</bdi></div><div class="lbl">تقييم Google Play</div></div>
+        <div class="stat"><div class="num"><bdi>+100</bdi></div><div class="lbl">عملية تنزيل</div></div>
+        <div class="stat"><div class="num"><bdi>+50</bdi></div><div class="lbl">لعبة متنوعة</div></div>
       </div>
     </div>
 
@@ -82,10 +118,6 @@
       <!-- orbiting objects (behind & in front) -->
       <div class="orbit" data-depth="1.6" style="top:6%;right:2%"><div class="glass-chip gold" title="إنجازات">
         <svg viewBox="0 0 24 24"><path d="M7 4h10v3a5 5 0 0 1-10 0V4z"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/><path d="M9 13.5V16a3 3 0 0 0 6 0v-2.5M8 20h8M10 20v-1.5M14 20v-1.5"/></svg>
-      </div></div>
-
-      <div class="orbit" data-depth="2.1" style="top:2%;left:18%"><div class="glass-chip blue" title="شطرنج">
-        <svg viewBox="0 0 24 24"><path d="M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/><path d="M9 7h6l-1.4 4h-3.2L9 7zM10 11l-1 5h6l-1-5M7.5 16h9l.8 3h-10.6z"/></svg>
       </div></div>
 
       <div class="orbit" data-depth="1.3" style="bottom:8%;left:4%"><div class="glass-chip" title="حرب الدبابات">
@@ -99,71 +131,154 @@
       <div class="orbit" data-depth="1.8" style="top:42%;right:-2%"><div class="glass-chip cyan" title="إكس أو">
         <svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M9 4v16M15 4v16"/></svg>
       </div></div>
-      <div class="orbit" data-depth="1.1" style="top:30%;left:8%"><div class="glass-chip blue" title="ألعاب متنوعة">
-        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 12h2M8 11v2"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13.5" r="1"/></svg>
-      </div></div>
 
-      <!-- phone -->
-      <div class="phone">
+      <!-- phones: games library behind, home screen in front -->
+      <div class="phone phone-back">
         <div class="phone-screen">
-          <image-slot id="hero-screen" shape="rounded" radius="30" src="assets/screen-home.jpeg" placeholder="شاشة التطبيق"></image-slot>
+          <picture>
+            <source type="image/webp" srcset="assets/screen-library-480.webp 480w, assets/screen-library-720.webp 720w"
+                    sizes="(max-width:390px) 158px, (max-width:480px) 178px, (max-width:620px) 214px, 256px">
+            <img class="screen-img" src="assets/screen-library.jpg" width="720" height="1600" alt="مكتبة الألعاب في تطبيق InGames" decoding="async">
+          </picture>
+        </div>
+      </div>
+      <div class="phone phone-front">
+        <!-- TODO: hero video — upload assets/hero.webm + assets/hero.mp4, then change data-video="off" to data-video="on" -->
+        <div class="phone-screen" data-video="off">
+          <picture>
+            <source type="image/webp" srcset="assets/screen-main-480.webp 480w, assets/screen-main-720.webp 720w"
+                    sizes="(max-width:390px) 158px, (max-width:480px) 178px, (max-width:620px) 214px, 256px">
+            <img class="screen-img" src="assets/screen-main.jpg" width="720" height="1600" alt="الشاشة الرئيسية لتطبيق InGames: تحدّي اليوم والألعاب الأكثر لعبًا" fetchpriority="high" decoding="async">
+          </picture>
+          <video class="screen-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-poster="assets/screen-main.jpg">
+            <source data-src="assets/hero.webm" type="video/webm">
+            <source data-src="assets/hero.mp4" type="video/mp4">
+          </video>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ===== GAMES MARQUEE (decorative; JS duplicates the group for a seamless loop) ===== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <ul class="marquee-group">
+      <li><img src="assets/chess-96.jpg" width="32" height="32" alt="" loading="lazy" decoding="async">شطرنج</li>
+      <li><img src="assets/xo-96.jpg" width="32" height="32" alt="" loading="lazy" decoding="async">إكس أو الكبرى</li>
+      <li><img src="assets/fall_race-96.jpg" width="32" height="32" alt="" loading="lazy" decoding="async">سباق السقوط</li>
+      <li><img src="assets/billiards-96.jpg" width="32" height="32" alt="" loading="lazy" decoding="async">بلياردو</li>
+      <li><img src="assets/bowling-96.jpg" width="32" height="32" alt="" loading="lazy" decoding="async">البولينغ</li>
+      <li><img src="assets/cards-game-96.jpg" width="32" height="32" alt="" loading="lazy" decoding="async">لعبة الورق</li>
+    </ul>
+  </div>
+</div>
+
 <!-- ===== FEATURES ===== -->
 <section id="features" class="block">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow reveal"><span class="dot"></span>المميزات</span>
-      <h2 class="reveal d1">كل ما تحتاجه <span class="grad">للعب والتواصل</span></h2>
-      <p class="reveal d2">منصة ألعاب متكاملة بُنيت لتكون سريعة واجتماعية — تحدّيات يومية، ألعاب جديدة باستمرار، ومنافسة مباشرة مع أصدقائك.</p>
+    <div class="sec-head rv">
+      <span class="eyebrow"><span class="dot"></span>المميزات</span>
+      <h2>كل ما تحتاجه <span class="grad">للعب والتواصل</span></h2>
+      <p>منصة ألعاب متكاملة بُنيت لتكون سريعة واجتماعية — تحدّيات يومية، ألعاب جديدة باستمرار، ومنافسة مباشرة مع أصدقائك.</p>
     </div>
-    <div class="feat-grid">
-      <div class="feat reveal d1">
-        <div class="ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
-        <h3>لعب فوري</h3>
-        <p>ابدأ أي لعبة بضغطة واحدة دون تنزيل إضافي أو انتظار — عشرات الألعاب جاهزة للعب فورًا داخل التطبيق.</p>
-      </div>
-      <div class="feat reveal d2">
-        <div class="ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="7" r="2.4"/><path d="M15.5 13.5A5 5 0 0 1 21 18"/></svg></div>
-        <h3>لعب جماعي مباشر</h3>
-        <p>تنافس مع لاعبين حقيقيين في الوقت الفعلي عبر مباريات سريعة ومتزامنة بسلاسة تامة.</p>
-      </div>
-      <div class="feat reveal d3">
-        <div class="ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-4 4V5z"/><path d="M8 9h8M8 12h5"/></svg></div>
-        <h3>دردشة ورسائل خاصة</h3>
-        <p>تواصل مع أصدقائك عبر المحادثات الجماعية والرسائل الخاصة قبل المباراة وأثناءها.</p>
-      </div>
-      <div class="feat reveal d1">
-        <div class="ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8z"/><path d="M10.5 21a2 2 0 0 0 3 0"/></svg></div>
-        <h3>إشعارات لحظية</h3>
-        <p>تنبيهات فورية عند دعوتك لمباراة أو وصول رسالة أو تسجيل إنجاز جديد — لا يفوتك شيء.</p>
-      </div>
-      <div class="feat reveal d2">
-        <div class="ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M18 8v6M21 11h-6"/></svg></div>
-        <h3>نظام المتابعة</h3>
-        <p>تابع لاعبيك المفضلين، اعرف متى يلعبون، وكوّن دائرة أصدقاء حول ألعابك المشتركة.</p>
-      </div>
-      <div class="feat reveal d3">
-        <div class="ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v3a5 5 0 0 1-10 0V4z"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/><path d="M9 14v2a3 3 0 0 0 6 0v-2M8 20h8M11 20v-2M13 20v-2"/></svg></div>
-        <h3>تحدّي اليوم وإنجازات</h3>
-        <p>تحدٍّ يومي جديد، قسم «الأكثر لعبًا»، وأوسمة تُكافئ مهارتك — تسلّق لوحة الصدارة وافتح إنجازات حصرية.</p>
-      </div>
+
+    <div class="frows">
+      <article class="frow">
+        <div class="frow-text rv">
+          <div class="f-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="7" r="2.4"/><path d="M15.5 13.5A5 5 0 0 1 21 18"/></svg></div>
+          <h3>لعب جماعي مباشر</h3>
+          <p>تنافس مع لاعبين حقيقيين في الوقت الفعلي عبر مباريات سريعة ومتزامنة بسلاسة تامة.</p>
+          <ul class="ticks">
+            <li>مباريات سريعة ومتزامنة</li>
+            <li>لاعبون حقيقيون في الوقت الفعلي</li>
+            <li>غرف خاصة تجمعك بأصدقائك</li>
+          </ul>
+        </div>
+        <div class="frow-shot rv">
+          <div class="mini-phone">
+            <picture>
+              <source type="image/webp" srcset="assets/feat-multiplayer.webp">
+              <img class="mini-shot" src="assets/feat-multiplayer.jpg" width="720" height="1510" alt="شاشة مباراة بلياردو 8 كرات بانتظار انضمام صديقك" loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+      </article>
+
+      <article class="frow">
+        <div class="frow-text rv">
+          <div class="f-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+          <h3>لعب فوري</h3>
+          <p>ابدأ أي لعبة بضغطة واحدة دون تنزيل إضافي أو انتظار — عشرات الألعاب جاهزة للعب فورًا داخل التطبيق.</p>
+          <ul class="ticks">
+            <li>دون تنزيل إضافي أو انتظار</li>
+            <li>عشرات الألعاب داخل تطبيق واحد</li>
+            <li>أعجب بألعابك المفضلة واحفظها وشاركها</li>
+          </ul>
+        </div>
+        <div class="frow-shot rv">
+          <div class="mini-phone">
+            <picture>
+              <source type="image/webp" srcset="assets/feat-instant.webp">
+              <img class="mini-shot" src="assets/feat-instant.jpg" width="720" height="1510" alt="لعبة سقوط الكرة تعمل داخل تطبيق InGames" loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+      </article>
+
+      <article class="frow">
+        <div class="frow-text rv">
+          <div class="f-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v3a5 5 0 0 1-10 0V4z"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/><path d="M9 14v2a3 3 0 0 0 6 0v-2M8 20h8M11 20v-2M13 20v-2"/></svg></div>
+          <h3>تحدّي اليوم وإنجازات</h3>
+          <p>تحدٍّ يومي جديد، قسم «الأكثر لعبًا»، وأوسمة تُكافئ مهارتك — تسلّق لوحة الصدارة وافتح إنجازات حصرية.</p>
+          <ul class="ticks">
+            <li>تحدٍّ جديد كل يوم</li>
+            <li>قسم «الأكثر لعبًا»</li>
+            <li>أوسمة ولوحة صدارة</li>
+          </ul>
+        </div>
+        <div class="frow-shot rv">
+          <div class="mini-phone">
+            <picture>
+              <source type="image/webp" srcset="assets/feat-daily.webp">
+              <img class="mini-shot" src="assets/feat-daily.jpg" width="720" height="1510" alt="الشاشة الرئيسية: تحدّي اليوم والألعاب الأكثر لعبًا" loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+      </article>
     </div>
+
+    <ul class="feat-list">
+      <li class="feat-mini rv">
+        <span class="f-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-4 4V5z"/><path d="M8 9h8M8 12h5"/></svg></span>
+        <div><h3>دردشة ومتابعة</h3><p>محادثات جماعية ورسائل خاصة، وتابع لاعبيك المفضلين لتعرف متى يلعبون.</p></div>
+      </li>
+      <li class="feat-mini rv">
+        <span class="f-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8z"/><path d="M10.5 21a2 2 0 0 0 3 0"/></svg></span>
+        <div><h3>إشعارات لحظية</h3><p>تنبيه فوري عند دعوتك لمباراة أو وصول رسالة أو تسجيل إنجاز جديد.</p></div>
+      </li>
+      <li class="feat-mini rv">
+        <span class="f-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+        <div><h3>واجهة عربية بالكامل</h3><p>كل شيء في التطبيق بالعربية — من القوائم إلى الدردشة والإشعارات.</p></div>
+      </li>
+    </ul>
   </div>
 </section>
 
 <!-- ===== GAMES ===== -->
 <section id="games" class="block">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow reveal"><span class="dot"></span>الألعاب</span>
-      <h2 class="reveal d1">مكتبة <span class="grad">ألعاب متنوّعة</span></h2>
-      <p class="reveal d2">من ألعاب التصويب والمنصّات إلى الألغاز وألعاب الذكاء — مكتبة تتجدّد باستمرار بألعاب جديدة.</p>
+    <div class="sec-head rv">
+      <span class="eyebrow"><span class="dot"></span>الألعاب</span>
+      <h2>مكتبة <span class="grad">ألعاب متنوّعة</span></h2>
+      <p>من ألعاب التصويب والمنصّات إلى الألغاز وألعاب الذكاء — مكتبة تتجدّد باستمرار بألعاب جديدة.</p>
     </div>
+    <div class="chips" role="group" aria-label="تصفية الألعاب حسب النمط">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">الكل</button>
+      <button type="button" class="chip" data-filter="multi" aria-pressed="false">جماعية</button>
+      <button type="button" class="chip" data-filter="solo" aria-pressed="false">فردية</button>
+    </div>
+    <p class="sr-only" id="gamesStatus" aria-live="polite"></p>
     <div class="games-grid" id="gamesGrid"></div>
   </div>
 </section>
@@ -171,13 +286,13 @@
 <!-- ===== PLAY MODES ===== -->
 <section id="modes" class="block">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow reveal"><span class="dot"></span>أنماط اللعب</span>
-      <h2 class="reveal d1">العب <span class="grad">على طريقتك</span></h2>
-      <p class="reveal d2">طريقتان للّعب تناسبان كل مزاج — والقلب النابض هو اللعب المباشر مع الأصدقاء ولاعبين حقيقيين.</p>
+    <div class="sec-head rv">
+      <span class="eyebrow"><span class="dot"></span>أنماط اللعب</span>
+      <h2>العب <span class="grad">على طريقتك</span></h2>
+      <p>طريقتان للّعب تناسبان كل مزاج — والقلب النابض هو اللعب المباشر مع الأصدقاء ولاعبين حقيقيين.</p>
     </div>
     <div class="modes modes-2">
-      <div class="mode m3 featured reveal d1">
+      <div class="mode m3 featured rv">
         <span class="glo"></span>
         <div class="mtag">الأكثر تشويقًا</div>
         <div class="mnum">01</div>
@@ -185,7 +300,7 @@
         <h3>العب مع الأصدقاء</h3>
         <p>ادعُ أصدقاءك إلى غرفة خاصة، تبادلوا الرسائل، والعبوا معًا في الوقت الفعلي أينما كنتم.</p>
       </div>
-      <div class="mode m1 reveal d2">
+      <div class="mode m1 rv">
         <span class="glo"></span>
         <div class="mnum">02</div>
         <div class="micon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></div>
@@ -196,18 +311,72 @@
   </div>
 </section>
 
+<!-- ===== REVIEWS — hidden for now. To bring it back, remove the comment markers around this section and fill in real reviews.
+<section id="reviews" class="block reviews">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow"><span class="dot"></span>آراء اللاعبين</span>
+      <h2>ماذا يقول <span class="grad">اللاعبون</span></h2>
+    </div>
+    (fill in real Google Play reviews: text, reviewer name, star count)
+    <div class="rev-grid">
+      <figure class="rev rv">
+        <div class="rev-stars" role="img" aria-label="التقييم: ؟ من 5">☆☆☆☆☆</div>
+        <blockquote><p>[ضع هنا نص مراجعة حقيقية من المتجر]</p></blockquote>
+        <figcaption>[اسم المراجِع]</figcaption>
+      </figure>
+      <figure class="rev rv">
+        <div class="rev-stars" role="img" aria-label="التقييم: ؟ من 5">☆☆☆☆☆</div>
+        <blockquote><p>[ضع هنا نص مراجعة حقيقية من المتجر]</p></blockquote>
+        <figcaption>[اسم المراجِع]</figcaption>
+      </figure>
+      <figure class="rev rv">
+        <div class="rev-stars" role="img" aria-label="التقييم: ؟ من 5">☆☆☆☆☆</div>
+        <blockquote><p>[ضع هنا نص مراجعة حقيقية من المتجر]</p></blockquote>
+        <figcaption>[اسم المراجِع]</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+===== END REVIEWS ===== -->
+
 <!-- ===== CTA BAND ===== -->
 <section id="download" class="block cta-band">
   <div class="wrap">
-    <div class="cta-inner reveal">
+    <div class="cta-inner">
       <h2>جاهز للعب؟ حمّل <span class="wordmark">In<span class="en">Games</span></span> الآن</h2>
       <p>متوفّر مجانًا على أندرويد — عشرات الألعاب، تحدّيات يومية، ومجتمع لاعبين عربي بانتظارك.</p>
       <a href="https://play.google.com/store/apps/details?id=com.ingames.app" target="_blank" rel="noopener" class="store-badge store-badge-lg" aria-label="حمّله من Google Play">
-        <img src="assets/playstore.png" alt="احصل عليه من Google Play">
+        <picture>
+          <source type="image/webp" srcset="assets/playstore-600.webp">
+          <img src="assets/playstore.png" width="2234" height="685" alt="احصل عليه من Google Play" loading="lazy" decoding="async">
+        </picture>
       </a>
     </div>
   </div>
 </section>
+</main>
+
+<!-- ===== GAME DETAILS MODAL ===== -->
+<dialog class="gm" id="gameModal" aria-labelledby="gmTitle" aria-describedby="gmDesc">
+  <div class="gm-card">
+    <button class="gm-close" type="button" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="gm-media">
+      <picture><source id="gmSrc" type="image/webp"><img id="gmImg" alt="" width="1024" height="1024"></picture>
+    </div>
+    <div class="gm-body">
+      <span class="badge" id="gmBadge"></span>
+      <h3 id="gmTitle"></h3>
+      <p id="gmDesc"></p>
+      <a href="https://play.google.com/store/apps/details?id=com.ingames.app" target="_blank" rel="noopener" class="btn btn-accent gm-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M4 21h16"/></svg>
+        العبها الآن — حمّل من Google Play
+      </a>
+    </div>
+  </div>
+</dialog>
 
 <!-- ===== FOOTER ===== -->
 <footer>
@@ -226,7 +395,8 @@
       </div>
       <div class="foot-col">
         <h5>الدعم</h5>
-        <a href="#">مركز المساعدة</a>
+        <!-- TODO: help center URL — set href, then remove the hidden attribute -->
+        <a href="#" hidden>مركز المساعدة</a>
         <a href="privacy.html">سياسة الخصوصية</a>
         <a href="terms.html">شروط الاستخدام</a>
         <a href="delete-account.html">حذف الحساب</a>
@@ -235,45 +405,63 @@
     </div>
     <div class="foot-bottom">
       <p>© 2026 InGames — جميع الحقوق محفوظة.</p>
+      <!-- TODO: social URLs — set each real profile URL, then remove its hidden attribute (the row stays hidden while all three are hidden) -->
       <div class="socials">
-        <a href="#" aria-label="تويتر"><svg viewBox="0 0 24 24"><path d="M22 5.8c-.7.3-1.5.5-2.3.6.8-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1a4 4 0 0 0-6.9 3.7A11.3 11.3 0 0 1 3.8 4.4a4 4 0 0 0 1.2 5.3c-.6 0-1.2-.2-1.8-.5a4 4 0 0 0 3.2 4 4 4 0 0 1-1.8.1 4 4 0 0 0 3.7 2.8A8 8 0 0 1 2 17.6 11.3 11.3 0 0 0 8.1 19.4c7.4 0 11.4-6.1 11.4-11.4v-.5c.8-.6 1.5-1.3 2-2.1z"/></svg></a>
-        <a href="#" aria-label="إنستغرام"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.3-2.2-.4a3.8 3.8 0 0 1-1.4-.9 3.8 3.8 0 0 1-.9-1.4c-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 9.9 2.6 10.3 2.6 12s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1a3.5 3.5 0 0 0-.8-1.3 3.5 3.5 0 0 0-1.3-.8c-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm6.3-8.3a1.1 1.1 0 1 1-2.3 0 1.1 1.1 0 0 1 2.3 0z"/></svg></a>
-        <a href="#" aria-label="يوتيوب"><svg viewBox="0 0 24 24"><path d="M22 7.4a2.7 2.7 0 0 0-1.9-1.9C18.4 5 12 5 12 5s-6.4 0-8.1.5A2.7 2.7 0 0 0 2 7.4 28 28 0 0 0 1.5 12 28 28 0 0 0 2 16.6a2.7 2.7 0 0 0 1.9 1.9C5.6 19 12 19 12 19s6.4 0 8.1-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22.5 12 28 28 0 0 0 22 7.4zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg></a>
+        <a href="#" target="_blank" rel="noopener" aria-label="تويتر" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 5.8c-.7.3-1.5.5-2.3.6.8-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1a4 4 0 0 0-6.9 3.7A11.3 11.3 0 0 1 3.8 4.4a4 4 0 0 0 1.2 5.3c-.6 0-1.2-.2-1.8-.5a4 4 0 0 0 3.2 4 4 4 0 0 1-1.8.1 4 4 0 0 0 3.7 2.8A8 8 0 0 1 2 17.6 11.3 11.3 0 0 0 8.1 19.4c7.4 0 11.4-6.1 11.4-11.4v-.5c.8-.6 1.5-1.3 2-2.1z"/></svg></a>
+        <a href="#" target="_blank" rel="noopener" aria-label="إنستغرام" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.3-2.2-.4a3.8 3.8 0 0 1-1.4-.9 3.8 3.8 0 0 1-.9-1.4c-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1C2.6 9.9 2.6 10.3 2.6 12s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1a3.5 3.5 0 0 0-.8-1.3 3.5 3.5 0 0 0-1.3-.8c-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm6.3-8.3a1.1 1.1 0 1 1-2.3 0 1.1 1.1 0 0 1 2.3 0z"/></svg></a>
+        <a href="#" target="_blank" rel="noopener" aria-label="يوتيوب" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7.4a2.7 2.7 0 0 0-1.9-1.9C18.4 5 12 5 12 5s-6.4 0-8.1.5A2.7 2.7 0 0 0 2 7.4 28 28 0 0 0 1.5 12 28 28 0 0 0 2 16.6a2.7 2.7 0 0 0 1.9 1.9C5.6 19 12 19 12 19s6.4 0 8.1-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22.5 12 28 28 0 0 0 22 7.4zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg></a>
       </div>
     </div>
   </div>
 </footer>
 
-<script src="assets/imageslot.js"></script>
+<!-- ===== STICKY MOBILE DOWNLOAD BAR (≤620px) ===== -->
+<div class="dl-bar" id="dlBar" aria-hidden="true" inert>
+  <div class="dl-bar-txt">
+    <strong class="wordmark">InGames</strong>
+    <span>مجاني على أندرويد <span class="dl-rate"><bdi><span aria-hidden="true">★</span> 5</bdi></span></span>
+  </div>
+  <a href="https://play.google.com/store/apps/details?id=com.ingames.app" target="_blank" rel="noopener" class="btn btn-accent btn-sm" aria-label="حمّل InGames من Google Play">حمّل</a>
+</div>
+
 <script>
-/* build games grid */
+/* build games grid (behaviour — filter + modal — lives in main.js) */
 (function(){
+  /* TODO: game descriptions — the one-line "desc" texts below are placeholders; replace them with real ones */
   const games=[
-    {name:"شطرنج",mode:"multi",img:"assets/chess.jpg"},
-    {name:"إكس أو الكبرى",mode:"multi",img:"assets/xo.jpg"},
-    {name:"سباق السقوط",mode:"multi",img:"assets/fall_race.jpg"},
-    {name:"بلياردو",mode:"multi",img:"assets/billiards.jpg"},
-    {name:"البولينغ",mode:"solo",img:"assets/bowling.jpg"},
-    {name:"لعبة الورق",mode:"multi",img:"assets/cards%20game.jpg"}
+    {name:"شطرنج",mode:"multi",img:"assets/chess.jpg",webp:"assets/chess.webp",desc:"تحدَّ خصمك في معركة ذكاء كلاسيكية على رقعة الشطرنج."},
+    {name:"إكس أو الكبرى",mode:"multi",img:"assets/xo.jpg",webp:"assets/xo.webp",desc:"نسخة أكبر من إكس أو — خطّط لكل حركة وتفوّق على خصمك."},
+    {name:"سباق السقوط",mode:"multi",img:"assets/fall_race.jpg",webp:"assets/fall_race.webp",desc:"سباق جماعي مليء بالمفاجآت — كن الأسرع إلى خط النهاية."},
+    {name:"بلياردو",mode:"multi",img:"assets/billiards.jpg",webp:"assets/billiards.webp",desc:"صوّب بدقة وأدخل كراتك قبل منافسك."},
+    {name:"البولينغ",mode:"solo",img:"assets/bowling.jpg",webp:"assets/bowling.webp",desc:"اضبط رميتك وأسقط كل القوارير."},
+    {name:"لعبة الورق",mode:"multi",img:"assets/cards%20game.jpg",webp:"assets/cards-game.webp",desc:"لعبة ورق ممتعة تجمعك بأصدقائك حول طاولة واحدة."}
   ];
   const labels={solo:"فردية",multi:"جماعية"};
   const grid=document.getElementById('gamesGrid');
-  games.forEach((g,i)=>{
-    const card=document.createElement('div');
-    card.className='game reveal d'+((i%3)+1);
+  games.forEach((g)=>{
+    const card=document.createElement('button');
+    card.type='button';
+    card.className='game rv';
+    card.setAttribute('aria-haspopup','dialog');
+    card.setAttribute('aria-label',g.name+' — '+labels[g.mode]);
+    Object.assign(card.dataset,{mode:g.mode,name:g.name,img:g.img,webp:g.webp,desc:g.desc,label:labels[g.mode]});
     card.innerHTML=`
-      <div class="game-thumb">
+      <span class="game-thumb">
         <span class="badge ${g.mode}">${labels[g.mode]}</span>
-        <img class="game-img" src="${g.img}" alt="${g.name}" loading="lazy">
-      </div>
-      <div class="game-foot">
-        <h4>${g.name}</h4>
-      </div>`;
+        <picture>
+          <source type="image/webp" srcset="${g.webp}">
+          <img class="game-img" src="${g.img}" width="1024" height="1024" alt="" loading="lazy" decoding="async">
+        </picture>
+      </span>
+      <span class="game-foot">
+        <span class="game-name">${g.name}</span>
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      </span>`;
     grid.appendChild(card);
   });
   /* "and more games" card */
   const more=document.createElement('div');
-  more.className='game game-more reveal d'+((games.length%3)+1);
+  more.className='game game-more rv';
   more.innerHTML=`
     <div class="more-inner">
       <span class="more-ic">
